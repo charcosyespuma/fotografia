@@ -192,11 +192,13 @@ const PRESETS=[
 @vista | img/Arco_Izana_9-10_RGB.jpg | Arco completo · suelo y paneles RGB (22 mm)
 @vista | img/Arco_Izana_9-10_Ha.jpg | Arco completo · paneles Hα (35 mm)
 # Horario | Cámara | Paso | Tomas | Detalle | Imagen
-18:28-18:32 | Suelo Z6 III | S1 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 336° · pie norte del arco · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
-18:32-18:36 | Suelo Z6 III | S2 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 297° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
-18:36-18:40 | Suelo Z6 III | S3 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 258° · Teide en el centro · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
-18:40-18:44 | Suelo Z6 III | S4 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 219° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
-18:44-18:48 | Suelo Z6 III | S5 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 180° · pie sur del arco · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:28-18:31 | Suelo Z6 III | S1 | - | Hora azul · 14-24 a 22 mm vertical −10° · az 330° · pie norte del arco · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:31-18:34 | Suelo Z6 III | S2 | - | Hora azul · 14-24 a 22 mm vertical −10° · az 306° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:34-18:37 | Suelo Z6 III | S3 | - | Hora azul · 14-24 a 22 mm vertical −10° · az 282° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:37-18:40 | Suelo Z6 III | S4 | - | Hora azul · 14-24 a 22 mm vertical −10° · az 258° · Teide en el centro · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:40-18:43 | Suelo Z6 III | S5 | - | Hora azul · 14-24 a 22 mm vertical −10° · az 234° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:43-18:46 | Suelo Z6 III | S6 | - | Hora azul · 14-24 a 22 mm vertical −10° · az 210° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:46-18:49 | Suelo Z6 III | S7 | - | Hora azul · 14-24 a 22 mm vertical −10° · az 186° · pie sur del arco · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
 19:37-21:41 | Hα 35 mm | H1 | 62x120 | AR 01h40m +60° · Casiopea: Corazón, Alma, Pacman, Burbuja | img/iz_h1.jpg
 21:41-23:41 | Hα 35 mm | H2 | 60x120 | AR 04h50m +34° · Perseo y Auriga: California, IC 405/410, Simeis 147 | img/iz_h2.jpg
 23:41-01:41 | Hα 35 mm | H3 | 55x120 + 15x10 + 15x30 | AR 05h30m +1° · Orión: M42, Barnard, Lambda Ori; al final las cortas de M42 | img/iz_h3.jpg
@@ -224,8 +226,8 @@ const PRESETS=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={plans:PRESETS.map(p=>({...p})),cur:'izana',lead:2};
-try{const s=JSON.parse(localStorage.getItem('avisador9')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
-const persist=()=>{try{localStorage.setItem('avisador9',JSON.stringify(store))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('avisador10')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
+const persist=()=>{try{localStorage.setItem('avisador10',JSON.stringify(store))}catch(e){}};
 const plan=()=>store.plans.find(p=>p.id===store.cur)||store.plans[0];
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
