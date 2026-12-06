@@ -197,7 +197,12 @@ const PRESETS=[
 01:41-03:31 | Hα 35 mm | H4 | 55x120 | AR 06h35m +12° · Monoceros y Géminis: Roseta, NGC 2264, IC 443 | img/iz_h4.jpg
 03:31-04:41 | Hα 35 mm | H5 | 35x120 | AR 07h20m −18° · Can Mayor y Popa: Gaviota, Thor, Sh2-310 | img/iz_h5.jpg
 04:41-06:07 | Hα 35 mm | H6 | 43x120 | AR 08h20m −40° · Popa y Vela: Resto de Vela, Gum | img/iz_h6.jpg
-03:22-03:29 | RGB 22 mm | Preparación | - | Activar el seguimiento del Polaris · encuadrar R1 (330°, +38°) | img/iz_r1.jpg
+02:37-02:46 | Suelo Z6 III | S1 | 8x60 | 14-24 a 22 mm horizontal −5° · az 336° · pie norte del arco · ISO 3200, f/2,8 · trípode fijo |
+02:46-02:55 | Suelo Z6 III | S2 | 8x60 | 14-24 a 22 mm horizontal −5° · az 297° · ISO 3200, f/2,8 · trípode fijo |
+02:55-03:04 | Suelo Z6 III | S3 | 8x60 | 14-24 a 22 mm horizontal −5° · az 258° · Teide en el centro · ISO 3200, f/2,8 · trípode fijo |
+03:04-03:13 | Suelo Z6 III | S4 | 8x60 | 14-24 a 22 mm horizontal −5° · az 219° · ISO 3200, f/2,8 · trípode fijo |
+03:13-03:22 | Suelo Z6 III | S5 | 8x60 | 14-24 a 22 mm horizontal −5° · az 180° · pie sur del arco · ISO 3200, f/2,8 · trípode fijo |
+03:15-03:29 | RGB 22 mm | Preparación | - | Puesta en estación del Polaris, enfoque y encuadrar R1 (330°, +38°) | img/iz_r1.jpg
 03:29-03:35 | RGB 22 mm | R1 | 6x60 | az 330° · +38° · 22 mm vertical | img/iz_r1.jpg
 03:35-03:41 | RGB 22 mm | R2 | 6x60 | az 306° · +38° | img/iz_r2.jpg
 03:41-03:47 | RGB 22 mm | R3 | 6x60 | az 282° · +38° | img/iz_r3.jpg
@@ -218,8 +223,8 @@ const PRESETS=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={plans:PRESETS.map(p=>({...p})),cur:'izana',lead:2};
-try{const s=JSON.parse(localStorage.getItem('avisador6')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
-const persist=()=>{try{localStorage.setItem('avisador6',JSON.stringify(store))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('avisador7')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
+const persist=()=>{try{localStorage.setItem('avisador7',JSON.stringify(store))}catch(e){}};
 const plan=()=>store.plans.find(p=>p.id===store.cur)||store.plans[0];
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
