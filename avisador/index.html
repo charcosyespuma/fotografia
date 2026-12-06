@@ -86,6 +86,7 @@ body{padding-bottom:72px}
 .next{border-top:1px solid var(--line);padding-top:8px;color:var(--dim);font-size:15px}
 .next b{color:var(--amb);font-weight:600}
 .idle .now{color:var(--dim)}
+.hr{font-size:16px;color:var(--dim)}.hr b{color:var(--ink);font-size:20px}
 .exp{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:16px;color:var(--dim)}
 .exp .num{font-size:26px;font-weight:700;color:var(--amb);line-height:1}
 .exp b{color:var(--ink);font-size:20px}
@@ -297,18 +298,18 @@ function tick(){
     const mine=steps.filter(s=>s.cam===c),cur=mine.find(s=>s.a<=t&&t<s.b),nx=mine.find(s=>s.a>t);
     let h=`<h2>${esc(c)}<span>${mine.length} pasos</span></h2>`;
     if(cur){const p=(t-cur.a)/(cur.b-cur.a)*100;const T=t.getTime();const sx=cur.ser.find(x=>x.a<=T&&T<x.b);
-      h+=`<div class="now">${esc(cur.name)}</div>`;
+      h+=`<div class="now">${esc(cur.name)}</div><div class="hr">Empieza <b class="num">${hm(cur.a)}</b> · termina <b class="num">${hm(cur.b)}</b></div>`;
       if(sx){const k=Math.min(sx.n,Math.floor((T-sx.a)/(sx.e*1000))+1);h+=`<div class="exp"><span class="num">${sx.e} s</span><span>toma ≈ <b class="num">${k}</b> de ${sx.n}</span></div>`}
       else if(cur.ser.length&&T>=cur.ser[cur.ser.length-1].b)h+=`<div class="exp done"><span>Series terminadas</span><span>margen hasta ${hm(cur.b)}</span></div>`;
       if(cur.ser.length>1)h+=`<div class="chips">${cur.ser.map(x=>`<span class="num${x===sx?' on':''}">${x.n} × ${x.e} s</span>`).join('')}</div>`;
-      h+=`<div class="det">${esc(cur.det)}</div><div class="cd num">${mmss(cur.b-t)}<small>para terminar (${hm(cur.b)})</small></div><div class="prog"><i style="width:${p.toFixed(1)}%"></i></div>`;
+      h+=`<div class="det">${esc(cur.det)}</div><div class="cd num">${mmss(cur.b-t)}<small>para terminar</small></div><div class="prog"><i style="width:${p.toFixed(1)}%"></i></div>`;
       pic=cur.img;cap=cur.name}
-    else if(nx){const left=nx.a-t,hh=Math.floor(left/36e5),mi=Math.floor(left%36e5/6e4);h+=`<div class="now">En espera</div><div class="det">Siguiente: <b>${esc(nx.name)}</b> a las <b class="num">${hm(nx.a)}</b></div><div class="cd num">${left>=36e5?hh+' h '+pad(mi)+' min':mmss(left)}<small>${left>=36e5?'para empezar':'para empezar'}</small></div>`;
+    else if(nx){const left=nx.a-t,hh=Math.floor(left/36e5),mi=Math.floor(left%36e5/6e4);h+=`<div class="now">En espera</div><div class="hr">Siguiente: <b>${esc(nx.name)}</b> · empieza <b class="num">${hm(nx.a)}</b></div><div class="cd num">${left>=36e5?hh+' h '+pad(mi)+' min':mmss(left)}<small>${left>=36e5?'para empezar':'para empezar'}</small></div>`;
       if(nx.ser.length)h+=`<div class="exp"><span>Tomas:</span><span class="num">${esc(serTxt(nx.ser))}</span></div>`;
       pic=nx.img;cap=nx.name}
     else h+=`<div class="now">Terminado</div><div class="det">No quedan pasos para esta cámara.</div>`;
     const after=cur?nx:mine.filter(s=>s.a>t)[1];
-    if(after)h+=`<div class="next">Luego, a las <b class="num">${hm(after.a)}</b>: ${esc(after.name)}${after.ser.length?' · '+esc(serTxt(after.ser)):''} · ${esc(after.det)}</div>`;
+    if(after)h+=`<div class="next">Siguiente, empieza a las <b class="num">${hm(after.a)}</b>: ${esc(after.name)}${after.ser.length?' · '+esc(serTxt(after.ser)):''} · ${esc(after.det)}</div>`;
     const el=$('cam'+ci);el.className='cam'+(cur?'':' idle');el.querySelector('.txt').innerHTML=h;const im=el.querySelector('img');
     if(pic){if(im.getAttribute('src')!==pic)im.src=pic;im.hidden=false;im.dataset.big=pic;im.dataset.cap=cap;im.alt='Lo que debe verse en '+cap}else im.hidden=true});
   steps.forEach((s,i)=>{const li=$('s'+i);if(li)li.className=t>=s.b?'done':(t>=s.a?'cur':'')});
