@@ -81,7 +81,7 @@ body{padding-bottom:72px}
 .now{font:700 clamp(26px,5vw,40px)/1.05 "Barlow Condensed",sans-serif;color:var(--hot)}
 .det{color:var(--ink);font-size:16px}
 .cd{font-size:clamp(34px,8vw,56px);line-height:1;font-weight:700}
-.cd small{font:500 15px Barlow,sans-serif;color:var(--dim);margin-left:6px}
+.cd small{display:block;font:500 14px Barlow,sans-serif;color:var(--dim);margin-top:2px}
 .prog{height:8px;background:var(--bar);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--hot)}
 .next{border-top:1px solid var(--line);padding-top:8px;color:var(--dim);font-size:15px}
 .next b{color:var(--amb);font-weight:600}
@@ -197,12 +197,7 @@ const PRESETS=[
 01:41-03:31 | Hα 35 mm | H4 | 55x120 | AR 06h35m +12° · Monoceros y Géminis: Roseta, NGC 2264, IC 443 | img/iz_h4.jpg
 03:31-04:41 | Hα 35 mm | H5 | 35x120 | AR 07h20m −18° · Can Mayor y Popa: Gaviota, Thor, Sh2-310 | img/iz_h5.jpg
 04:41-06:07 | Hα 35 mm | H6 | 43x120 | AR 08h20m −40° · Popa y Vela: Resto de Vela, Gum | img/iz_h6.jpg
-02:37-02:46 | RGB 22 mm | S1 suelo | 8x60 | az 336° · −5° · 22 mm horizontal −5° · ISO 3200, f/2,8 · seguimiento parado |
-02:46-02:55 | RGB 22 mm | S2 suelo | 8x60 | az 297° · −5° |
-02:55-03:04 | RGB 22 mm | S3 suelo | 8x60 | az 258° · −5° · Teide en el centro |
-03:04-03:13 | RGB 22 mm | S4 suelo | 8x60 | az 219° · −5° |
-03:13-03:22 | RGB 22 mm | S5 suelo | 8x60 | az 180° · −5° |
-03:22-03:29 | RGB 22 mm | Preparación | - | Activar el seguimiento · encuadrar R1 (330°, +38°) | img/iz_r1.jpg
+03:22-03:29 | RGB 22 mm | Preparación | - | Activar el seguimiento del Polaris · encuadrar R1 (330°, +38°) | img/iz_r1.jpg
 03:29-03:35 | RGB 22 mm | R1 | 6x60 | az 330° · +38° · 22 mm vertical | img/iz_r1.jpg
 03:35-03:41 | RGB 22 mm | R2 | 6x60 | az 306° · +38° | img/iz_r2.jpg
 03:41-03:47 | RGB 22 mm | R3 | 6x60 | az 282° · +38° | img/iz_r3.jpg
@@ -223,8 +218,8 @@ const PRESETS=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={plans:PRESETS.map(p=>({...p})),cur:'izana',lead:2};
-try{const s=JSON.parse(localStorage.getItem('avisador5')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
-const persist=()=>{try{localStorage.setItem('avisador5',JSON.stringify(store))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('avisador6')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
+const persist=()=>{try{localStorage.setItem('avisador6',JSON.stringify(store))}catch(e){}};
 const plan=()=>store.plans.find(p=>p.id===store.cur)||store.plans[0];
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
@@ -301,14 +296,14 @@ function tick(){
       if(sx){const k=Math.min(sx.n,Math.floor((T-sx.a)/(sx.e*1000))+1);h+=`<div class="exp"><span class="num">${sx.e} s</span><span>toma ≈ <b class="num">${k}</b> de ${sx.n}</span></div>`}
       else if(cur.ser.length&&T>=cur.ser[cur.ser.length-1].b)h+=`<div class="exp done"><span>Series terminadas</span><span>margen hasta ${hm(cur.b)}</span></div>`;
       if(cur.ser.length>1)h+=`<div class="chips">${cur.ser.map(x=>`<span class="num${x===sx?' on':''}">${x.n} × ${x.e} s</span>`).join('')}</div>`;
-      h+=`<div class="det">${esc(cur.det)}</div><div class="cd num">${mmss(cur.b-t)}<small>quedan · hasta ${hm(cur.b)}</small></div><div class="prog"><i style="width:${p.toFixed(1)}%"></i></div>`;
+      h+=`<div class="det">${esc(cur.det)}</div><div class="cd num">${mmss(cur.b-t)}<small>para terminar (${hm(cur.b)})</small></div><div class="prog"><i style="width:${p.toFixed(1)}%"></i></div>`;
       pic=cur.img;cap=cur.name}
-    else if(nx){h+=`<div class="now">En espera</div><div class="cd num">${mmss(nx.a-t)}<small>para ${esc(nx.name)}</small></div>`;
-      if(nx.ser.length)h+=`<div class="exp"><span class="num">${nx.ser[0].e} s</span><span>${esc(serTxt(nx.ser))}</span></div>`;
+    else if(nx){const left=nx.a-t,hh=Math.floor(left/36e5),mi=Math.floor(left%36e5/6e4);h+=`<div class="now">En espera</div><div class="det">Siguiente: <b>${esc(nx.name)}</b> a las <b class="num">${hm(nx.a)}</b></div><div class="cd num">${left>=36e5?hh+' h '+pad(mi)+' min':mmss(left)}<small>${left>=36e5?'para empezar':'para empezar'}</small></div>`;
+      if(nx.ser.length)h+=`<div class="exp"><span>Tomas:</span><span class="num">${esc(serTxt(nx.ser))}</span></div>`;
       pic=nx.img;cap=nx.name}
     else h+=`<div class="now">Terminado</div><div class="det">No quedan pasos para esta cámara.</div>`;
     const after=cur?nx:mine.filter(s=>s.a>t)[1];
-    if(after)h+=`<div class="next">Después: <b class="num">${hm(after.a)}</b> ${esc(after.name)}${after.ser.length?' · '+esc(serTxt(after.ser)):''} · ${esc(after.det)}</div>`;
+    if(after)h+=`<div class="next">Luego, a las <b class="num">${hm(after.a)}</b>: ${esc(after.name)}${after.ser.length?' · '+esc(serTxt(after.ser)):''} · ${esc(after.det)}</div>`;
     const el=$('cam'+ci);el.className='cam'+(cur?'':' idle');el.querySelector('.txt').innerHTML=h;const im=el.querySelector('img');
     if(pic){if(im.getAttribute('src')!==pic)im.src=pic;im.hidden=false;im.dataset.big=pic;im.dataset.cap=cap;im.alt='Lo que debe verse en '+cap}else im.hidden=true});
   steps.forEach((s,i)=>{const li=$('s'+i);if(li)li.className=t>=s.b?'done':(t>=s.a?'cur':'')});
