@@ -94,11 +94,11 @@ button{min-height:44px;padding:0 16px;cursor:pointer;font-weight:600}button:focu
 img.th{width:40px;height:40px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px;cursor:zoom-in;border:1px solid var(--line)}
 body.night img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(-38deg) brightness(.95) contrast(1.15)}
 .zoom{display:none;position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.92);padding:16px;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.zoom.show{display:flex}.zoom img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain}
+.zoom.show{display:flex}.zoom .zw{overflow:auto;max-width:100%;max-height:calc(100vh - 110px)}.zoom img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;display:block;cursor:zoom-in}.zoom img.full{max-width:none;max-height:none;cursor:zoom-out}
 .zoom b{font:600 22px "Barlow Condensed",sans-serif}
 .empty{color:var(--dim)}
 </style>
-<div class="zoom" id="zoom" role="dialog" aria-label="Imagen del panel"><b id="zcap"></b><img id="zimg" alt=""><button id="zclose">Cerrar</button></div>
+<div class="zoom" id="zoom" role="dialog" aria-label="Imagen del panel"><b id="zcap"></b><div class="zw"><img id="zimg" alt=""></div><button id="zclose">Cerrar</button></div>
 <main class="band"><div class="cams" id="cams"></div></main>
 
 <style>
@@ -111,6 +111,16 @@ body.night img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(-38deg) brigh
 .tl li.done{opacity:.38}.tl li.cur{background:var(--panel);border-radius:8px}.tl li.cur .t{color:var(--hot)}
 @media(max-width:600px){.tl li{grid-template-columns:6.5em minmax(0,1fr)}.tl li .d{grid-column:1/-1}}
 </style>
+
+<style>
+.vw h2{font:600 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
+.vw .grid{display:grid;gap:14px}
+.vw figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.vw img{width:100%;border-radius:8px;cursor:zoom-in;display:block}
+.vw figcaption{color:var(--dim);font-size:15px;margin-top:6px}
+.vw p{color:var(--dim);font-size:15px;margin:0 0 10px}
+</style>
+<section class="band vw" id="vsec" hidden><h2>Mapa del plan</h2><p>Toca una imagen para verla a pantalla completa; tócala otra vez para verla a tamaño real y moverte por ella.</p><div class="grid" id="views"></div></section>
 
 <style>
 .tm h2{font:600 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
@@ -147,7 +157,7 @@ body.night img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(-38deg) brigh
       <input type="text" id="pname" aria-label="Nombre del plan" placeholder="Nombre del plan">
       <label class="st">Noche que empieza el <input type="date" id="pdate"></label>
     </div>
-    <p>Una línea por paso: <code>HH:MM-HH:MM | Cámara | Paso | Tomas | Detalle | Imagen</code>. Las tomas se escriben como <code>22x120</code> o, con series cortas, <code>22x120 + 15x10 + 15x30</code> (número × segundos); pon <code>-</code> si el paso no lleva tomas. La imagen es opcional. Las horas antes de las 12:00 cuentan como madrugada del día siguiente. Las líneas que empiezan por <code>#</code> se ignoran. Cada nombre de cámara distinto crea una tarjeta.</p>
+    <p>Una línea por paso: <code>HH:MM-HH:MM | Cámara | Paso | Tomas | Detalle | Imagen</code>. Las tomas se escriben como <code>22x120</code> o, con series cortas, <code>22x120 + 15x10 + 15x30</code> (número × segundos); pon <code>-</code> si el paso no lleva tomas. La imagen es opcional. Las horas antes de las 12:00 cuentan como madrugada del día siguiente. Las líneas que empiezan por <code>#</code> se ignoran, y con <code>@vista | img/archivo.jpg | Título</code> añades una imagen general al «Mapa del plan». Cada nombre de cámara distinto crea una tarjeta.</p>
     <textarea id="ptext" spellcheck="false" aria-label="Pasos del plan"></textarea>
     <div id="err"></div>
     <div class="row">
@@ -170,6 +180,8 @@ body.night img{filter:grayscale(1) sepia(1) saturate(6) hue-rotate(-38deg) brigh
 {
 const PRESETS=[
 {id:'izana',name:'Arco de invierno · Izaña · 9→10 dic',date:'2026-12-09',text:`# Arco de invierno sobre el Teide · composición 03:52
+@vista | img/Arco_Izana_9-10_RGB.jpg | Arco completo · suelo y paneles RGB (22 mm)
+@vista | img/Arco_Izana_9-10_Ha.jpg | Arco completo · paneles Hα (35 mm)
 # Horario | Cámara | Paso | Tomas | Detalle | Imagen
 19:37-20:21 | Hα 35 mm | H1 | 22x120 | AR 01h55m +66° · Casiopea: Corazón y Alma | img/iz_h1.jpg
 20:21-21:05 | Hα 35 mm | H2 | 22x120 | AR 02h28m +49° · Perseo: California | img/iz_h2.jpg
@@ -210,17 +222,18 @@ const PRESETS=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={plans:PRESETS.map(p=>({...p})),cur:'izana',lead:2};
-try{const s=JSON.parse(localStorage.getItem('avisador3')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
-const persist=()=>{try{localStorage.setItem('avisador3',JSON.stringify(store))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('avisador4')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
+const persist=()=>{try{localStorage.setItem('avisador4',JSON.stringify(store))}catch(e){}};
 const plan=()=>store.plans.find(p=>p.id===store.cur)||store.plans[0];
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 let steps=[],cams=[];
 function parseSer(t){const out=[];(t||'').split('+').forEach(x=>{const m=x.trim().match(/^(\d+)\s*[x×]\s*(\d+)\s*s?$/i);if(m)out.push({n:+m[1],e:+m[2]})});return out}
 function parse(p){
-  const out=[],bad=[];const [Y,M,D]=p.date.split('-').map(Number);
+  const out=[],bad=[],views=[];const [Y,M,D]=p.date.split('-').map(Number);
   const mk=(h,m)=>{const d=new Date(Y,M-1,D,h,m,0);if(h<12)d.setDate(d.getDate()+1);return d};
   p.text.split('\n').forEach((ln,i)=>{const l=ln.trim();if(!l||l.startsWith('#'))return;
+    if(l.startsWith('@')){const v=l.split('|').map(x=>x.trim());if(v[1])views.push({src:v[1],cap:v[2]||''});return}
     const f=l.split('|').map(x=>x.trim());const m=(f[0]||'').match(/^(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})$/);
     if(!m||f.length<3||!f[1]||!f[2]){bad.push(i+1);return}
     const a=mk(+m[1],+m[2]);let b=mk(+m[3],+m[4]);if(b<=a)b=new Date(b.getTime()+864e5);
@@ -228,12 +241,13 @@ function parse(p){
     if(f.length>=4&&(parseSer(f[3]).length||f[3]==='-')){ser=parseSer(f[3]);det=f[4]||'';img=f[5]||''}else{det=f.slice(3).join(' · ')}
     let t0=a.getTime();ser.forEach(x=>{x.a=t0;t0+=x.n*x.e*1000;x.b=t0});
     out.push({a,b,cam:f[1],name:f[2],ser,det,img})});
-  out.sort((x,y)=>x.a-y.a);return{out,bad};
+  out.sort((x,y)=>x.a-y.a);return{out,bad,views};
 }
 const serTxt=ser=>ser.map(x=>x.n+' × '+x.e+' s').join(' + ');
 const TONES=[880,660,1100,520];
 function load(){
-  const p=plan();const r=parse(p);steps=r.out;cams=[...new Set(steps.map(s=>s.cam))];
+  const p=plan();const r=parse(p);steps=r.out;
+  $('views').innerHTML=r.views.map(v=>`<figure><img src="${esc(v.src)}" alt="${esc(v.cap)}" data-big="${esc(v.src)}" data-cap="${esc(v.cap)}"><figcaption>${esc(v.cap)}</figcaption></figure>`).join('');$('vsec').hidden=!r.views.length;cams=[...new Set(steps.map(s=>s.cam))];
   $('plantitle').textContent=p.name;$('err').textContent=r.bad.length?'No entiendo las líneas: '+r.bad.join(', '):'';
   $('plansel').innerHTML=store.plans.map(x=>`<option value="${esc(x.id)}"${x.id===p.id?' selected':''}>${esc(x.name)}</option>`).join('');
   $('pname').value=p.name;$('pdate').value=p.date;$('ptext').value=p.text;$('lead').value=store.lead;
@@ -305,7 +319,8 @@ $('reset').onclick=()=>{const p=plan(),o=PRESETS.find(x=>x.id===p.id);if(!o){$('
 $('del').onclick=()=>{if(store.plans.length<2){$('err').textContent='Tiene que quedar al menos un plan.';return}store.plans=store.plans.filter(x=>x.id!==store.cur);store.cur=store.plans[0].id;persist();load()};
 $('sim').onclick=()=>{const v=$('simt').value;if(!v){$('err').textContent='Elige la hora desde la que ensayar.';return}const [h,m]=v.split(':').map(Number);const [Y,M,D]=plan().date.split('-').map(Number);const d=new Date(Y,M-1,D,h,m,0);if(h<12)d.setDate(d.getDate()+1);simBase=d;simReal=Date.now();speed=+$('simspeed').value;prev=null;fired=new Set();tick()};
 $('real').onclick=()=>{simBase=null;speed=1;prev=null;fired=new Set();tick()};
-document.addEventListener('click',e=>{const im=e.target.closest('[data-big]');if(!im)return;$('zimg').src=im.dataset.big;$('zcap').textContent=im.dataset.cap||'';$('zoom').classList.add('show')});
+$('zimg').onclick=()=>$('zimg').classList.toggle('full');
+document.addEventListener('click',e=>{const im=e.target.closest('[data-big]');if(!im)return;$('zimg').classList.remove('full');$('zimg').src=im.dataset.big;$('zcap').textContent=im.dataset.cap||'';$('zoom').classList.add('show')});
 $('zclose').onclick=()=>$('zoom').classList.remove('show');$('zoom').onclick=e=>{if(e.target.id==='zoom')$('zoom').classList.remove('show')};
 const setRed=v=>{document.body.classList.toggle('night',v);$('redbtn').textContent=v?'Colores normales':'Modo noche (rojo)';try{localStorage.setItem('avisador_night',v?'1':'0')}catch(e){}};
 let red=false;try{red=localStorage.getItem('avisador_night')==='1'}catch(e){}setRed(red);$('redbtn').onclick=()=>{red=!red;setRed(red)};
