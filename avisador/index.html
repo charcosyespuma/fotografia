@@ -191,19 +191,12 @@ const PRESETS=[
 @vista | img/Arco_Izana_9-10_RGB.jpg | Arco completo · suelo y paneles RGB (22 mm)
 @vista | img/Arco_Izana_9-10_Ha.jpg | Arco completo · paneles Hα (35 mm)
 # Horario | Cámara | Paso | Tomas | Detalle | Imagen
-19:37-20:21 | Hα 35 mm | H1 | 22x120 | AR 01h55m +66° · Casiopea: Corazón y Alma | img/iz_h1.jpg
-20:21-21:05 | Hα 35 mm | H2 | 22x120 | AR 02h28m +49° · Perseo: California | img/iz_h2.jpg
-21:05-21:49 | Hα 35 mm | H3 | 22x120 | AR 02h55m +32° · Perseo/Tauro | img/iz_h3.jpg
-21:49-22:19 | Hα 35 mm | H4 | 15x120 | AR 03h24m +15° · Tauro, Pléyades | img/iz_h4.jpg
-22:19-23:03 | Hα 35 mm | H5 | 22x120 | AR 03h57m −0° · Erídano | img/iz_h5.jpg
-23:03-23:57 | Hα 35 mm | H6 | 22x120 + 15x10 + 15x30 | AR 04h40m −15° · Orión; al final las cortas de M42 | img/iz_h6.jpg
-23:57-00:41 | Hα 35 mm | H7 | 22x120 | AR 05h36m −27° · Liebre y Paloma | img/iz_h7.jpg
-00:41-01:25 | Hα 35 mm | H8 | 22x120 | AR 05h00m +41° · Auriga | img/iz_h8.jpg
-01:25-02:09 | Hα 35 mm | H9 | 22x120 | AR 06h05m +19° · Roseta, NGC 2264 | img/iz_h9.jpg
-02:09-02:39 | Hα 35 mm | H10 | 15x120 | AR 06h51m −34° · Gaviota, Sh2-310 | img/iz_h10.jpg
-02:39-03:23 | Hα 35 mm | H11 | 22x120 | AR 07h07m +3° · Monoceros, Barnard | img/iz_h11.jpg
-03:27-03:57 | Hα 35 mm | H12 | 15x120 | AR 08h17m −37° · Popa y Vela | img/iz_h12.jpg
-03:57-06:07 | Hα 35 mm | Margen | 65x120 | Ampliar H9 u H11 o repetir tomas perdidas |
+19:37-21:41 | Hα 35 mm | H1 | 62x120 | AR 01h40m +60° · Casiopea: Corazón, Alma, Pacman, Burbuja | img/iz_h1.jpg
+21:41-23:41 | Hα 35 mm | H2 | 60x120 | AR 04h50m +34° · Perseo y Auriga: California, IC 405/410, Simeis 147 | img/iz_h2.jpg
+23:41-01:41 | Hα 35 mm | H3 | 55x120 + 15x10 + 15x30 | AR 05h30m +1° · Orión: M42, Barnard, Lambda Ori; al final las cortas de M42 | img/iz_h3.jpg
+01:41-03:31 | Hα 35 mm | H4 | 55x120 | AR 06h35m +12° · Monoceros y Géminis: Roseta, NGC 2264, IC 443 | img/iz_h4.jpg
+03:31-04:41 | Hα 35 mm | H5 | 35x120 | AR 07h20m −18° · Can Mayor y Popa: Gaviota, Thor, Sh2-310 | img/iz_h5.jpg
+04:41-06:07 | Hα 35 mm | H6 | 43x120 | AR 08h20m −40° · Popa y Vela: Resto de Vela, Gum | img/iz_h6.jpg
 02:37-02:46 | RGB 22 mm | S1 suelo | 8x60 | az 336° · −5° · 22 mm horizontal −5° · ISO 3200, f/2,8 · seguimiento parado |
 02:46-02:55 | RGB 22 mm | S2 suelo | 8x60 | az 297° · −5° |
 02:55-03:04 | RGB 22 mm | S3 suelo | 8x60 | az 258° · −5° · Teide en el centro |
@@ -230,8 +223,8 @@ const PRESETS=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={plans:PRESETS.map(p=>({...p})),cur:'izana',lead:2};
-try{const s=JSON.parse(localStorage.getItem('avisador4')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
-const persist=()=>{try{localStorage.setItem('avisador4',JSON.stringify(store))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('avisador5')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
+const persist=()=>{try{localStorage.setItem('avisador5',JSON.stringify(store))}catch(e){}};
 const plan=()=>store.plans.find(p=>p.id===store.cur)||store.plans[0];
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
@@ -334,7 +327,7 @@ const setRed=v=>{document.body.classList.toggle('night',v);$('redbtn').textConte
 let red=false;try{red=localStorage.getItem('avisador_night')==='1'}catch(e){}setRed(red);$('redbtn').onclick=()=>{red=!red;setRed(red)};
 
 // ---- temporizadores
-let TM=[{name:'Hα',n:22,e:120,g:2},{name:'RGB',n:6,e:60,g:2}];
+let TM=[{name:'Hα',n:55,e:120,g:2},{name:'RGB',n:6,e:60,g:2}];
 try{const t=JSON.parse(localStorage.getItem('avisador_tm')||'null');if(Array.isArray(t)&&t.length)TM=t}catch(e){}
 TM.forEach(t=>{t.st=null;t.acc=0;t.run=false;t.lastK=0});
 const saveTM=()=>{try{localStorage.setItem('avisador_tm',JSON.stringify(TM.map(({name,n,e,g})=>({name,n,e,g}))))}catch(e){}};
