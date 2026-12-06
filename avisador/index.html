@@ -192,17 +192,17 @@ const PRESETS=[
 @vista | img/Arco_Izana_9-10_RGB.jpg | Arco completo · suelo y paneles RGB (22 mm)
 @vista | img/Arco_Izana_9-10_Ha.jpg | Arco completo · paneles Hα (35 mm)
 # Horario | Cámara | Paso | Tomas | Detalle | Imagen
+18:28-18:32 | Suelo Z6 III | S1 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 336° · pie norte del arco · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:32-18:36 | Suelo Z6 III | S2 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 297° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:36-18:40 | Suelo Z6 III | S3 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 258° · Teide en el centro · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:40-18:44 | Suelo Z6 III | S4 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 219° · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
+18:44-18:48 | Suelo Z6 III | S5 | - | Hora azul · 14-24 a 22 mm horizontal −5° · az 180° · pie sur del arco · horquilla de 3 (−2, 0, +2 EV), ISO 400, f/5,6 · trípode fijo |
 19:37-21:41 | Hα 35 mm | H1 | 62x120 | AR 01h40m +60° · Casiopea: Corazón, Alma, Pacman, Burbuja | img/iz_h1.jpg
 21:41-23:41 | Hα 35 mm | H2 | 60x120 | AR 04h50m +34° · Perseo y Auriga: California, IC 405/410, Simeis 147 | img/iz_h2.jpg
 23:41-01:41 | Hα 35 mm | H3 | 55x120 + 15x10 + 15x30 | AR 05h30m +1° · Orión: M42, Barnard, Lambda Ori; al final las cortas de M42 | img/iz_h3.jpg
 01:41-03:31 | Hα 35 mm | H4 | 55x120 | AR 06h35m +12° · Monoceros y Géminis: Roseta, NGC 2264, IC 443 | img/iz_h4.jpg
 03:31-04:41 | Hα 35 mm | H5 | 35x120 | AR 07h20m −18° · Can Mayor y Popa: Gaviota, Thor, Sh2-310 | img/iz_h5.jpg
 04:41-06:07 | Hα 35 mm | H6 | 43x120 | AR 08h20m −40° · Popa y Vela: Resto de Vela, Gum | img/iz_h6.jpg
-02:37-02:46 | Suelo Z6 III | S1 | 8x60 | 14-24 a 22 mm horizontal −5° · az 336° · pie norte del arco · ISO 3200, f/2,8 · trípode fijo |
-02:46-02:55 | Suelo Z6 III | S2 | 8x60 | 14-24 a 22 mm horizontal −5° · az 297° · ISO 3200, f/2,8 · trípode fijo |
-02:55-03:04 | Suelo Z6 III | S3 | 8x60 | 14-24 a 22 mm horizontal −5° · az 258° · Teide en el centro · ISO 3200, f/2,8 · trípode fijo |
-03:04-03:13 | Suelo Z6 III | S4 | 8x60 | 14-24 a 22 mm horizontal −5° · az 219° · ISO 3200, f/2,8 · trípode fijo |
-03:13-03:22 | Suelo Z6 III | S5 | 8x60 | 14-24 a 22 mm horizontal −5° · az 180° · pie sur del arco · ISO 3200, f/2,8 · trípode fijo |
 03:15-03:29 | RGB 22 mm | Preparación | - | Puesta en estación del Polaris, enfoque y encuadrar R1 (330°, +38°) | img/iz_r1.jpg
 03:29-03:35 | RGB 22 mm | R1 | 6x60 | az 330° · +38° · 22 mm vertical | img/iz_r1.jpg
 03:35-03:41 | RGB 22 mm | R2 | 6x60 | az 306° · +38° | img/iz_r2.jpg
@@ -217,15 +217,15 @@ const PRESETS=[
 22:15-01:30 | Hα 35 mm | Hα | 97x120 | AR 6h23m / Dec −6° | img/nv_ha.jpg
 01:30-01:40 | Hα 35 mm | M42 corta | 15x20 | M42 culmina a las 01:34 | img/nv_ha.jpg
 01:40-06:10 | Hα 35 mm | Hα | 135x120 | Hasta que clarea | img/nv_ha.jpg
-22:30-22:45 | Suelo Z6 III | Suelo | 8x60 | 14-24 a 24 mm vertical · az 126° · +30° · ISO 3200, f/2,8 |
+22:30-22:40 | Suelo Z6 III | Suelo | 4x60 | 14-24 a 24 mm vertical · az 126° · +30° · ISO 3200, f/2,8 |
 22:45-23:15 | RGB 24 mm | Preparación | - | Puesta en estación · mismo encuadre que el suelo | img/nv_rgb.jpg
 23:19-23:52 | RGB 24 mm | Cielo RGB | 30x60 | La primera toma fija la composición | img/nv_rgb.jpg
 23:52-23:57 | RGB 24 mm | M42 corta | 10x15 | Mismo encuadre | img/nv_rgb.jpg`}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let store={plans:PRESETS.map(p=>({...p})),cur:'izana',lead:2};
-try{const s=JSON.parse(localStorage.getItem('avisador7')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
-const persist=()=>{try{localStorage.setItem('avisador7',JSON.stringify(store))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('avisador9')||'null');if(s&&Array.isArray(s.plans)&&s.plans.length)store=s;}catch(e){}
+const persist=()=>{try{localStorage.setItem('avisador9',JSON.stringify(store))}catch(e){}};
 const plan=()=>store.plans.find(p=>p.id===store.cur)||store.plans[0];
 const pad=n=>String(n).padStart(2,'0');
 const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
