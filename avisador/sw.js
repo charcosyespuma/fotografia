@@ -1,0 +1,5 @@
+const C='avisador-v2';
+const F=["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "img/iz_h1.jpg", "img/iz_h10.jpg", "img/iz_h11.jpg", "img/iz_h12.jpg", "img/iz_h2.jpg", "img/iz_h3.jpg", "img/iz_h4.jpg", "img/iz_h5.jpg", "img/iz_h6.jpg", "img/iz_h7.jpg", "img/iz_h8.jpg", "img/iz_h9.jpg", "img/iz_r1.jpg", "img/iz_r2.jpg", "img/iz_r3.jpg", "img/iz_r4.jpg", "img/iz_r5.jpg", "img/iz_r6.jpg", "img/iz_r7.jpg", "img/nv_ha.jpg", "img/nv_rgb.jpg"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res.ok&&e.request.method==='GET'){const cp=res.clone();caches.open(C).then(c=>c.put(e.request,cp))}return res}).catch(()=>caches.match('index.html'))))});
