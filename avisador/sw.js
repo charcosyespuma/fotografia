@@ -1,4 +1,4 @@
-const C='avisador-v10';
+const C='avisador-v11';
 const F=["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "img/Arco_Izana_9-10_Ha.jpg", "img/Arco_Izana_9-10_RGB.jpg", "img/iz_h1.jpg", "img/iz_h2.jpg", "img/iz_h3.jpg", "img/iz_h4.jpg", "img/iz_h5.jpg", "img/iz_h6.jpg", "img/iz_r1.jpg", "img/iz_r2.jpg", "img/iz_r3.jpg", "img/iz_r4.jpg", "img/iz_r5.jpg", "img/iz_r6.jpg", "img/iz_r7.jpg", "img/nv_ha.jpg", "img/nv_rgb.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
